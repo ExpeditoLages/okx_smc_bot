@@ -1,0 +1,5 @@
+ccxt==4.2.19
+pandas
+numpy
+pandas-ta
+python-dotenv==1.0.1

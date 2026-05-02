@@ -1,0 +1,43 @@
+import os
+from dotenv import load_dotenv
+
+load_dotenv()
+
+# API Configuration
+API_KEY = os.getenv("EXCHANGE_API_KEY")
+API_SECRET = os.getenv("EXCHANGE_API_SECRET")
+EXCHANGE_ID = os.getenv("EXCHANGE_ID", "binance") # 'binance' ou 'bybit'
+TESTNET = os.getenv("TESTNET", "True").lower() == "true"
+
+# Risk Management
+MAX_RISK_PER_TRADE_PCT = 0.01  # 1% do capital
+MAX_LEVERAGE = 5
+MAX_DAILY_DRAWDOWN_PCT = 0.02  # 2% do capital
+
+# Strategy Parameters
+SYMBOLS = ["BTC/USDT:USDT", "ETH/USDT:USDT"]
+TIMEFRAME_TREND = "4h"
+TIMEFRAME_CONFIRM = "1h"
+TIMEFRAME_ENTRY = "15m"
+
+# Cooldown and Protection
+COOLDOWN_HOURS_AFTER_2_STOPS = 12
+FLASH_CRASH_THRESHOLD_PCT = 0.05
+FLASH_CRASH_PAUSE_HOURS = 4
+
+# Indicator Parameters
+ATR_PERIOD = 14
+SUPERTREND_FACTOR = 3
+SUPERTREND_PERIOD = 10
+ADX_PERIOD = 14
+ADX_THRESHOLD = 25
+OBV_EMA_PERIOD = 20
+RSI_PERIOD = 14
+RSI_OVERSOLD = 30
+RSI_OVERBOUGHT = 70
+
+# Exits
+SL_ATR_MULTIPLIER = 1.5
+TP_ATR_MULTIPLIER = 3.0
+TRAILING_ACTIVATION_R = 1.5
+TRAILING_DISTANCE_ATR = 1.0
